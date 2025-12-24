@@ -50,18 +50,47 @@ const ChatScreen: React.FC = () => {
         loadMessages();
     }, [chatId]);
 
-    const handleSend = async (text: string) => {
+    const handleSend = async (text: string, audio?: { uri: string, type: string, name: string }) => {
+        // Construct the optimistically added message
         const newMessage: ChatMessage = {
             id: Date.now().toString(),
             role: 'user',
-            content: text,
+            content: text || (audio ? 'Sent an audio message' : ''), // Placeholder content
             created_at: new Date().toISOString(),
+            // You might want to add an 'audio' field to ChatMessage type if you want to display it
         };
+
         setMessages(prev => [...prev, newMessage]);
         setSending(true);
 
         try {
-            // await chatService.sendMessage(chatId, text);
+            // Prepare FormData according to contract
+            // Endpoint: /api/chat/{uuid}/send_message/
+            // Payload: FormData (Multipart)
+            // Fields:
+            // content: string (texto)
+            // audio: File Object (uri, type='audio/m4a', name='audio.m4a') -> Crítico: Só envie se houver gravação.
+            // is_from_user: 'true'
+
+            const formData = new FormData();
+            formData.append('is_from_user', 'true');
+
+            if (audio) {
+                // @ts-ignore: FormData expects specific types but React Native handles object for file
+                formData.append('audio', {
+                    uri: audio.uri,
+                    name: audio.name,
+                    type: audio.type
+                });
+                formData.append('content', ''); // Content is empty if audio is sent (or maybe transcript later)
+            } else {
+                formData.append('content', text);
+            }
+
+            console.log('Sending FormData:', formData);
+
+            // await chatService.sendMessage(chatId, formData);
+
             // Simulate response
             setTimeout(() => {
                 const response: ChatMessage = {
