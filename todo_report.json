@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Remove obsolete uploadAttachment method",
+    "description": "The method is marked as obsolete and should be replaced by uploadBatchAttachments for better performance. It appears to be unused.",
+    "deepLink": "https://github.com/DaviSantos040910/stelarysLM/blob/617776dfb89be1cfd649d4121e0c51933a16e7c1/src/services/attachmentService.ts#L45",
+    "filePath": "src/services/attachmentService.ts",
+    "lineNumber": 45,
+    "confidence": 1,
+    "rationale": "The method is explicitly marked as obsolete and a search for its usage returned no other occurrences, suggesting it can be safely removed.",
+    "context": "  /**\n   * OBSOLETO: Use uploadBatchAttachments para melhor performance.\n   * Mantido para compatibilidade se necessário.\n   */\n  async uploadAttachment(\n    chatId: string,\n    file: AttachmentPickerResult,\n    content?: string,\n    onProgress?: (progress: number) => void\n  ): Promise<ChatMessage[]> {\n    return this.uploadBatchAttachments(chatId, [file], onProgress);\n  }",
+    "language": "typescript"
+  }
+]
